@@ -10,3 +10,14 @@ form[hidden]{display:none}.email-note{margin:0}.dialog-inner .pass{margin:5px 0 
 
 .coffee-qr-frame{display:block;position:relative;overflow:hidden;width:min(100%,232px);aspect-ratio:1;margin-inline:auto;border:1px solid #cbd4c5;border-radius:12px;background:#fff}
 .coffee-qr .coffee-qr-frame img{position:absolute;top:50%;left:50%;width:185%;max-width:none;border:0;border-radius:0;transform:translate(-50%,-35.25%);}
+
+.email-card{background:#e5ecd9;border:1px solid #aabf9b;border-left:4px solid #49694a;border-radius:15px;padding:15px 17px;margin:12px 0;color:#182d20}
+.email-card .email-kicker{color:#3b593e;letter-spacing:.09em;font-size:.78rem;font-weight:800;margin:0 0 5px}
+.email-card h3{font-family:var(--serif);font-size:clamp(1.4rem,4.4vw,1.92rem);line-height:1.12;margin:0;color:#182d20}
+.email-card .email-card-intro{margin:8px 0 10px;font-size:.95rem}
+.email-card form{margin-top:8px}
+.email-card label[for=email]{font-weight:740;font-size:.9rem}
+.email-card .email-submit{width:100%;background:#244730;color:#fffdef;border-color:#244730;min-height:42px;font-size:.92rem;padding:8px 14px}
+.email-card .email-submit:not(:disabled):hover{background:#355c41;color:#fffdef}
+.email-card .email-note{margin:1px 0 0;font-size:.8rem;color:#405646}
+.email-card #signup-status:empty{display:none}

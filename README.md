@@ -21,6 +21,8 @@ Bản ZIP gốc nằm ở `docs/downloads/ai-tikz-chd.zip`. Trang có hướng d
 2. Trong tab **Rules**, dán khối tại [firebase/chdskills.rules](firebase/chdskills.rules) bên trong `match /databases/{database}/documents` đang có; giữ các rule khác. Kiểm tra không có rule rộng hơn cho phép đọc hoặc sửa/xóa đường dẫn này. Rules chồng lấn được áp dụng theo OR. Xuất bản Rules.
 3. Trước khi bật form, kiểm tra quyền đọc, liệt kê, sửa và xóa từ client đều bị chặn. Chủ dự án hoặc người có quyền IAM phù hợp xem danh sách ở **Firestore Database → Data → chdskills_tikz_signups**. Collection sẽ hiện sau lần đăng ký thành công đầu tiên.
 4. `firebase.enabled` trong `docs/release.js` đã bật sau khi kiểm tra ghi và chặn đọc công khai. Trang ghi qua Firestore REST, không dùng service account, Analytics hay tính năng gửi email. Chỉ lưu `email` và thời điểm ghi của máy chủ `createdAt`.
+Các tài liệu có ID bắt đầu bằng `updates-v1-` được gửi từ form có thông báo nhận bản cập nhật TikZ. Không dùng đăng ký cũ chỉ để nhận biết cho mục đích gửi cập nhật nếu chưa có sự đồng ý riêng.
+
 5. Quyền tạo không cần đăng nhập nên không chống spam hay giới hạn quota. Nếu bị spam, đóng quyền `create` cho collection ở Firestore Rules (tắt form thôi không thu hồi quyền ghi) và cân nhắc App Check hoặc endpoint có giới hạn lượt gửi trước khi mở lại.
 
 ## Thông tin chuyển khoản

@@ -25,7 +25,11 @@
   function open(kind, trigger) {
     mode = kind;
     if (!dialog.open) lastTrigger = trigger || document.activeElement;
-    by("email-details").open = false;
+    const emailCard = by("email-updates"), qrCard = by("coffee-qr");
+    if (kind === "after") qrCard.before(emailCard);
+    else qrCard.after(emailCard);
+    // After a download, move the optional email panel into view without moving focus into its input.
+    if (kind === "after") dialog.scrollTop = 0;
     intro.textContent = {
       coffee: "Cảm ơn bạn đã ghé! Cà phê là tùy tâm và không ảnh hưởng đến việc tải skill.",
       before: "Skill là món quà miễn phí. Nếu muốn, bạn có thể mời thầy một ly; còn không, cứ tải ngay nhé.",
@@ -118,7 +122,7 @@
     result.textContent = "Đang lưu…";
     try {
       const database = "projects/" + firebase.projectId + "/databases/(default)";
-      const documentId = crypto.randomUUID();
+      const documentId = "updates-v1-" + crypto.randomUUID();
       const endpoint = "https://firestore.googleapis.com/v1/" + database + "/documents:commit";
       const response = await fetch(endpoint, {
         method: "POST", credentials: "omit", cache: "no-store",
@@ -132,7 +136,7 @@
         }]})
       });
       if (!response.ok || !(await response.json()).writeResults?.length) throw new Error();
-      form.reset(); result.textContent = "Đã lưu email. Cảm ơn bạn!";
+      form.reset(); result.textContent = "Đã đăng ký nhận bản cập nhật. Cảm ơn bạn!";
       result.classList.add("signup-ok");
     } catch { result.textContent = "Chưa lưu được email. Bạn có thể thử lại sau; việc tải skill không bị ảnh hưởng."; }
     finally { btn.disabled = false; }
