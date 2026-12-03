@@ -20,12 +20,12 @@ Bản ZIP gốc nằm ở `docs/downloads/ai-tikz-chd.zip`. Trang có hướng d
 1. Mở Firebase Console → dự án `chanduc-4f38a` → Firestore Database. Nếu chưa có cơ sở dữ liệu, tạo cơ sở dữ liệu `(default)` ở chế độ Production.
 2. Trong tab **Rules**, dán khối tại [firebase/chdskills.rules](firebase/chdskills.rules) bên trong `match /databases/{database}/documents` đang có; giữ các rule khác. Kiểm tra không có rule rộng hơn cho phép đọc hoặc sửa/xóa đường dẫn này. Rules chồng lấn được áp dụng theo OR. Xuất bản Rules.
 3. Trước khi bật form, kiểm tra quyền đọc, liệt kê, sửa và xóa từ client đều bị chặn. Chủ dự án hoặc người có quyền IAM phù hợp xem danh sách ở **Firestore Database → Data → chdskills_tikz_signups**. Collection sẽ hiện sau lần đăng ký thành công đầu tiên.
-4. Sau khi kiểm tra, đổi `firebase.enabled` thành `true` trong `docs/release.js`. Trang ghi qua Firestore REST, không dùng service account, Analytics hay tính năng gửi email. Chỉ lưu `email` và thời điểm ghi của máy chủ `createdAt`.
+4. `firebase.enabled` trong `docs/release.js` đã bật sau khi kiểm tra ghi và chặn đọc công khai. Trang ghi qua Firestore REST, không dùng service account, Analytics hay tính năng gửi email. Chỉ lưu `email` và thời điểm ghi của máy chủ `createdAt`.
 5. Quyền tạo không cần đăng nhập nên không chống spam hay giới hạn quota. Nếu bị spam, đóng quyền `create` cho collection ở Firestore Rules (tắt form thôi không thu hồi quyền ghi) và cân nhắc App Check hoặc endpoint có giới hạn lượt gửi trước khi mở lại.
 
 ## Thông tin chuyển khoản
 Tên ngân hàng hiển thị theo Timo: **Timo Digital Bank by BVBank**. Số tài khoản và nội dung mặc định nằm trong `docs/index.html`. Khách có thể sao chép từng mục; trang không tự mở hoặc điền ứng dụng ngân hàng.
 
-### Thêm VietQR
+### VietQR nhận cà phê
 
-Chỉ dùng ảnh mã nhận tiền do chủ tài khoản xuất từ ứng dụng ngân hàng và đã đối chiếu đúng người nhận. Lưu ảnh trong `docs/assets/`, sau đó điền đường dẫn tương đối vào `coffeeQr` trong `docs/release.js`. Khi chưa có ảnh, trang chỉ hiện thông tin chuyển khoản thủ công.
+Ảnh `docs/assets/timo-vietqr.png` do chủ tài khoản cung cấp, giữ nguyên dữ liệu. Mã không cố định số tiền và không điền sẵn lời nhắn; khách có thể sao chép nội dung chuyển khoản bên cạnh. Nếu thay ảnh, chỉ dùng mã nhận tiền do chủ tài khoản xác nhận.

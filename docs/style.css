@@ -7,3 +7,6 @@ form[hidden]{display:none}.email-note{margin:0}.dialog-inner .pass{margin:5px 0 
 .skill-command code{color:inherit;background:transparent;padding:0;font:650 clamp(1rem,3vw,1.35rem) ui-monospace,SFMono-Regular,monospace}
 .dialog-inner .bank{margin:12px 0 8px}.bank>div{padding:5px 10px}.bank dt{font-size:.78rem;margin:0}.bank dd{font-size:.88rem;min-height:23px}.bank .copy{padding:3px 8px;font-size:.78rem;min-height:28px}.bank dd strong{font-weight:700}
 .coffee-qr{text-align:center;margin:12px 0 0}.coffee-qr img{display:block;margin-inline:auto;width:min(100%,216px);height:auto;border:1px solid #cbd4c5;border-radius:10px;background:#fff}.coffee-qr .quiet{margin-top:0;padding:8px 0;display:inline-block}
+
+.coffee-qr-frame{display:block;position:relative;overflow:hidden;width:min(100%,232px);aspect-ratio:1;margin-inline:auto;border:1px solid #cbd4c5;border-radius:12px;background:#fff}
+.coffee-qr .coffee-qr-frame img{position:absolute;top:50%;left:50%;width:185%;max-width:none;border:0;border-radius:0;transform:translate(-50%,-35.25%);}
