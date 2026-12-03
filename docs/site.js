@@ -9,7 +9,7 @@
   const file = safeUrl(cfg.download), api = safeUrl(cfg.signupEndpoint);
   const ready = file && file.origin === location.origin && /^(https?:)$/i.test(file.protocol);
   const signup = api && api.protocol === "https:";
-  const note = "Miễn phí, không cần đăng ký hay mời cà phê.";
+  const note = "File ZIP dùng trực tiếp trên Gemini. Miễn phí, không cần đăng ký.";
   function open(kind, trigger) {
     mode = kind;
     if (!dialog.open) lastTrigger = trigger || document.activeElement;
@@ -17,7 +17,7 @@
     intro.textContent = {
       coffee: "Cảm ơn bạn đã ghé! Cà phê là tùy tâm và không ảnh hưởng đến việc tải skill.",
       before: "Skill là món quà miễn phí. Nếu muốn, bạn có thể mời thầy một ly; còn không, cứ tải ngay nhé.",
-      after: "Trình duyệt đã nhận file để lưu. Nếu dùng thấy hữu ích, bạn có thể quay lại mời thầy một ly nhé!"
+      after: "Trình duyệt đã nhận file để lưu. Xem hướng dẫn bên dưới để cài vào Gemini. Nếu dùng thấy hữu ích, bạn có thể quay lại mời thầy một ly nhé!"
     }[kind];
     cont.textContent = kind === "before" ? "Tải miễn phí, không cần mời cà phê" : "Để sau";
     cont.className = kind === "before" ? "primary pass" : "quiet dark";

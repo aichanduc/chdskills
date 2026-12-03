@@ -9,15 +9,15 @@
 <script src="release.js" defer></script><script src="site.js" defer></script>
 </head>
 <body>
-<header class="bar wrap"><a class="brand" href="./"><img src="icon.svg" width="36" height="36" alt="">CHĐ<span>SKILLS</span></a><nav aria-label="Điều hướng"><a href="#minh-hoa">Xem minh họa</a><button class="nav-coffee" type="button" data-coffee><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h14v6a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8Zm14 1h2a2 2 0 1 1 0 4h-2M2 22h18M8 5l1-3m4 3 1-3"/></svg>Mời cà phê</button></nav></header>
+<header class="bar wrap"><a class="brand" href="./"><img src="icon.svg" width="36" height="36" alt="">CHĐ<span>SKILLS</span></a><nav aria-label="Điều hướng"><a href="#cai-dat">Cài trên Gemini</a><button class="nav-coffee" type="button" data-coffee><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h14v6a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8Zm14 1h2a2 2 0 1 1 0 4h-2M2 22h18M8 5l1-3m4 3 1-3"/></svg>Mời cà phê</button></nav></header>
 <main>
 <section class="hero wrap">
 <div class="intro">
 <p class="eyebrow"><span></span> MÓN QUÀ TỪ THẦY CHÂN ĐỨC</p>
 <h1>Vẽ Toán<br>với <em>TikZ.</em></h1>
 <p class="lead">Một bộ skill dành cho thầy cô và những ai soạn tài liệu Toán bằng LaTeX. Từ ý tưởng trên giấy đến hình minh họa có thể chỉnh bằng mã.</p>
-<div class="actions"><button class="primary" id="download" type="button" disabled><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><span id="download-label">Sắp có file tải</span></button><a class="quiet" href="#minh-hoa">Xem hình minh họa</a></div>
-<p class="micro" id="release-status" role="status">Miễn phí, không cần đăng ký hay mời cà phê.</p><p class="download-followup" id="followup" hidden><button class="quiet" type="button" data-coffee>Nếu thấy hữu ích, mời thầy một ly nhé</button></p>
+<div class="actions"><button class="primary" id="download" type="button" disabled><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><span id="download-label">Sắp có file tải</span></button><a class="quiet" href="#cai-dat">Xem cách cài trên Gemini</a></div>
+<p class="micro" id="release-status" role="status">File ZIP dùng trực tiếp trên Gemini. Miễn phí, không cần đăng ký.</p><p class="download-followup" id="followup" hidden><button class="quiet" type="button" data-coffee>Nếu thấy hữu ích, mời thầy một ly nhé</button></p>
 </div>
 <figure class="poster">
 <div class="poster-top"><span>CHĐ / PHÒNG VẼ TOÁN</span><span>TIKZ</span></div>
@@ -34,6 +34,14 @@
 <figcaption><span>Hình minh họa</span><span>Đường tròn ngoại tiếp</span></figcaption>
 </figure>
 </section>
+<section class="install" id="cai-dat" aria-labelledby="install-title"><div class="wrap">
+<div class="install-head"><div><p class="eyebrow ink"><span></span> HƯỚNG DẪN CÀI ĐẶT</p><h2 id="install-title">Cài skill trên Gemini.</h2></div><a class="primary" href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer">Mở Gemini trên web</a></div>
+<p class="install-lead">Tải <code>ai-tikz-chd.zip</code> ở đầu trang. Giữ nguyên tệp ZIP, <strong>không cần giải nén</strong>.</p>
+<ol class="install-steps">
+<li><div class="install-copy"><p class="step-label">MỞ PHẦN TÙY CHỈNH</p><h3>More → Customize</h3><p>Mở Gemini trên máy tính. Trong thanh bên, chọn <strong>More</strong> (Thêm) rồi <strong>Customize</strong> (Tùy chỉnh). Nếu Customize đã hiện sẵn, bấm thẳng vào đó.</p></div><figure class="install-image"><a href="assets/gemini-more-customize.png" target="_blank" rel="noopener noreferrer"><img src="assets/gemini-more-customize.png" width="1027" height="643" alt="Thanh bên Gemini: mục More và tùy chọn Customize được khoanh hồng." loading="lazy"></a><figcaption><a href="assets/gemini-more-customize.png" target="_blank" rel="noopener noreferrer">Mở ảnh More và Customize ở kích thước đầy đủ</a></figcaption></figure></li>
+<li><div class="install-copy"><p class="step-label">CHỌN TỆP ZIP</p><h3>Skills → Create → Upload</h3><p>Trong thẻ <strong>Skills</strong>, bấm <strong>Create</strong> (Tạo) rồi <strong>Upload</strong> (Tải lên). Chọn <code>ai-tikz-chd.zip</code> vừa tải về và bấm <strong>Open</strong> (Mở).</p></div><figure class="install-image"><a href="assets/gemini-skills-upload.png" target="_blank" rel="noopener noreferrer"><img src="assets/gemini-skills-upload.png" width="1535" height="813" alt="Màn hình Skills trong Gemini: nút Create mở menu có mục Upload được khoanh hồng." loading="lazy"></a><figcaption><a href="assets/gemini-skills-upload.png" target="_blank" rel="noopener noreferrer">Mở ảnh Skills, Create và Upload ở kích thước đầy đủ</a></figcaption></figure></li>
+<li><div class="install-copy"><p class="step-label">LƯU SKILL</p><h3>Xác nhận và hoàn tất</h3><p>Bấm <strong>Upload</strong> để xác nhận. Khi Gemini hiện phần xem lại skill, bấm <strong>Create</strong> lần cuối. Skill sẽ xuất hiện trong danh sách <strong>Skills</strong>.</p></div><p class="install-tip">Không thấy mục Skills? Hãy kiểm tra bạn đang ở bản web trên máy tính và xem <a href="https://support.google.com/gemini/answer/17094296?co=GENIE.Platform%3DDesktop" target="_blank" rel="noopener noreferrer">hướng dẫn chính thức của Google</a>.</p></li>
+</ol></div></section>
 <section class="demo" id="minh-hoa"><div class="wrap demo-inner">
 <div><p class="eyebrow ink"><span></span> TỪ HÌNH VẼ ĐẾN MÃ</p><h2>Một hình Toán.<br>Một đoạn TikZ.</h2><p>Ví dụ: đặt ba đỉnh trên đường tròn, kẻ đường cao và đánh dấu góc vuông. Chỉnh tọa độ trong mã để biến hình mẫu thành hình cho bài của bạn.</p><p class="fine">Đây là ví dụ minh họa trên trang, không phải nội dung của file skill.</p></div>
 <div class="codebox"><div><span>tam-giac.tex</span><button class="copy" type="button" data-copy="sample">Sao chép mã</button></div><pre><code id="sample">\begin{tikzpicture}[scale=.85]

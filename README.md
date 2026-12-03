@@ -8,7 +8,11 @@ Mở `docs/index.html` để xem bố cục; để thử tải và đăng ký, c
 ## GitHub Pages
 Trong repo này, vào **Settings → Pages → Deploy from a branch**, chọn `main` và `/docs`. Không bật bản công khai cho đến khi chủ trang xác nhận sẵn sàng. Không đưa danh sách email lên GitHub, kể cả trong nhánh khác.
 
-## Khi có file thật
+## File skill TikZ
+
+Bản ZIP gốc nằm ở `docs/downloads/ai-tikz-chd.zip`. Trang có hướng dẫn cài với ảnh từ Gemini và không yêu cầu giải nén.
+
+## Khi có phiên bản mới
 Đặt file vào `docs/downloads/`, sau đó điền đường dẫn tương đối và tên file trong `docs/release.js`. Kiểm tra tải thử bằng nút “Tải miễn phí, không cần mời cà phê”. Trang mời cà phê lần nữa sau khi chuyển file cho trình duyệt, không tuyên bố đã lưu vào thiết bị của khách.
 
 ## Bật đăng ký email
