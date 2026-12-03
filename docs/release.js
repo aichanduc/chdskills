@@ -1,6 +1,6 @@
-/* File ZIP gốc; không đặt khóa bí mật ở đây. */
+/* Bật nhận email sau khi đã xuất bản và kiểm tra Firestore Rules. */
 window.CHD_RELEASE = Object.freeze({
   download: "downloads/ai-tikz-chd.zip",
   filename: "ai-tikz-chd.zip",
-  signupEndpoint: ""
+  firebase: Object.freeze({ projectId: "chanduc-4f38a", enabled: false })
 });

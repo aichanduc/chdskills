@@ -6,9 +6,12 @@
   const download = by("download"), label = by("download-label"), status = by("release-status");
   let mode = "coffee", busy = false, timer, lastTrigger;
   const safeUrl = (value) => { try { return value ? new URL(value, location.href) : null; } catch { return null; } };
-  const file = safeUrl(cfg.download), api = safeUrl(cfg.signupEndpoint);
+  const file = safeUrl(cfg.download);
   const ready = file && file.origin === location.origin && /^(https?:)$/i.test(file.protocol);
-  const signup = api && api.protocol === "https:";
+  const firebase = cfg.firebase || {};
+  const signup = firebase.enabled === true &&
+    /^[a-z][a-z0-9-]{5,29}$/.test(firebase.projectId || "");
+  const collection = "chdskills_tikz_signups";
   const note = "File ZIP dùng trực tiếp trên Gemini. Miễn phí, không cần đăng ký.";
   function open(kind, trigger) {
     mode = kind;
@@ -19,7 +22,7 @@
       before: "Skill là món quà miễn phí. Nếu muốn, bạn có thể mời thầy một ly; còn không, cứ tải ngay nhé.",
       after: "Trình duyệt đã nhận file để lưu. Xem hướng dẫn bên dưới để cài vào Gemini. Nếu dùng thấy hữu ích, bạn có thể quay lại mời thầy một ly nhé!"
     }[kind];
-    cont.textContent = kind === "before" ? "Tải miễn phí, không cần mời cà phê" : "Để sau";
+    cont.textContent = kind === "before" ? "Tải miễn phí không mời cà phê" : "Để sau";
     cont.className = kind === "before" ? "primary pass" : "quiet dark";
     if (!dialog.open) dialog.showModal();
     cont.focus();
@@ -87,24 +90,42 @@
     download.addEventListener("click", () => open("before", download));
   }
   if (signup) {
-    for (const id of ["email","consent","signup"]) by(id).disabled = false;
-    by("signup-status").textContent = "Email chỉ dùng để báo bản cập nhật. Không cần gửi thông tin giao dịch.";
+    by("signup-unavailable").hidden = true;
+    by("email-form").hidden = false;
   }
   by("email-form").addEventListener("submit", async (event) => {
     event.preventDefault();
     const form = event.currentTarget, result = by("signup-status"), btn = by("signup");
     if (!signup || btn.disabled || !form.reportValidity()) return;
     const values = new FormData(form);
-    btn.disabled = true; result.classList.remove("signup-ok"); result.textContent = "Đang gửi…";
+    const email = String(values.get("email")).trim();
+    if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      result.textContent = "Bạn kiểm tra lại địa chỉ email nhé.";
+      return;
+    }
+    if (values.get("website")) return;
+    btn.disabled = true;
+    result.classList.remove("signup-ok");
+    result.textContent = "Đang lưu…";
     try {
-      const response = await fetch(api, {
-        method: "POST", credentials: "omit", headers: {"Content-Type":"application/json"},
+      const database = "projects/" + firebase.projectId + "/databases/(default)";
+      const documentId = crypto.randomUUID();
+      const endpoint = "https://firestore.googleapis.com/v1/" + database + "/documents:commit";
+      const response = await fetch(endpoint, {
+        method: "POST", credentials: "omit", cache: "no-store",
+        headers: {"Content-Type":"application/json"},
         signal: AbortSignal.timeout(12000),
-        body: JSON.stringify({email: String(values.get("email")).trim(), consent: by("consent").checked, website: values.get("website")})
+        body: JSON.stringify({writes:[{
+          update:{name:database + "/documents/" + collection + "/" + documentId,
+                  fields:{email:{stringValue:email}}},
+          updateTransforms:[{fieldPath:"createdAt",setToServerValue:"REQUEST_TIME"}],
+          currentDocument:{exists:false}
+        }]})
       });
-      if (!response.ok || (await response.json()).ok !== true) throw new Error();
-      form.reset(); result.textContent = "Đã đăng ký. Cảm ơn bạn!"; result.classList.add("signup-ok");
-    } catch { result.textContent = "Chưa ghi nhận đăng ký. Bạn thử lại sau nhé."; }
+      if (!response.ok || !(await response.json()).writeResults?.length) throw new Error();
+      form.reset(); result.textContent = "Đã lưu email. Cảm ơn bạn!";
+      result.classList.add("signup-ok");
+    } catch { result.textContent = "Chưa lưu được email. Bạn có thể thử lại sau; việc tải skill không bị ảnh hưởng."; }
     finally { btn.disabled = false; }
   });
 })();

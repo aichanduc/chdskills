@@ -1,0 +1,11 @@
+// Dán khối này BÊN TRONG match /databases/{database}/documents đang có.
+// Giữ các rules khác. Không dùng allow read/write rộng bao trùm collection này.
+match /chdskills_tikz_signups/{docId} {
+  allow create: if request.resource.data.keys().hasAll(['email', 'createdAt'])
+    && request.resource.data.keys().hasOnly(['email', 'createdAt'])
+    && request.resource.data.email is string
+    && request.resource.data.email.size() <= 254
+    && request.resource.data.email.matches('^[^\\s@]+@[^\\s@]+[.][^\\s@]+$')
+    && request.resource.data.createdAt == request.time;
+  allow read, update, delete: if false;
+}
