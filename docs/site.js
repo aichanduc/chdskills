@@ -7,6 +7,15 @@
   let mode = "coffee", busy = false, timer, lastTrigger;
   const safeUrl = (value) => { try { return value ? new URL(value, location.href) : null; } catch { return null; } };
   const file = safeUrl(cfg.download);
+  const qr = safeUrl(cfg.coffeeQr);
+  if (qr && qr.origin === location.origin && /^https?:$/.test(qr.protocol)) {
+    const img = by("coffee-qr-image");
+    img.addEventListener("load", () => {
+      by("coffee-qr-link").href = qr.href;
+      by("coffee-qr").hidden = false;
+    }, {once:true});
+    img.src = qr.href;
+  }
   const ready = file && file.origin === location.origin && /^(https?:)$/i.test(file.protocol);
   const firebase = cfg.firebase || {};
   const signup = firebase.enabled === true &&

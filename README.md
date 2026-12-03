@@ -25,3 +25,7 @@ Bản ZIP gốc nằm ở `docs/downloads/ai-tikz-chd.zip`. Trang có hướng d
 
 ## Thông tin chuyển khoản
 Tên ngân hàng hiển thị theo Timo: **Timo Digital Bank by BVBank**. Số tài khoản và nội dung mặc định nằm trong `docs/index.html`. Khách có thể sao chép từng mục; trang không tự mở hoặc điền ứng dụng ngân hàng.
+
+### Thêm VietQR
+
+Chỉ dùng ảnh mã nhận tiền do chủ tài khoản xuất từ ứng dụng ngân hàng và đã đối chiếu đúng người nhận. Lưu ảnh trong `docs/assets/`, sau đó điền đường dẫn tương đối vào `coffeeQr` trong `docs/release.js`. Khi chưa có ảnh, trang chỉ hiện thông tin chuyển khoản thủ công.

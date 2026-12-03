@@ -2,5 +2,6 @@
 window.CHD_RELEASE = Object.freeze({
   download: "downloads/ai-tikz-chd.zip",
   filename: "ai-tikz-chd.zip",
+  coffeeQr: "", // Đường dẫn ảnh VietQR nhận tiền do chủ tài khoản cung cấp.
   firebase: Object.freeze({ projectId: "chanduc-4f38a", enabled: false })
 });
